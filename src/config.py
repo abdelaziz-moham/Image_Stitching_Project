@@ -2,11 +2,13 @@
 
 Phase 01 - Environment & Data Preparation
 Phase 02 - Feature Detection (SIFT)
+Phase 03 - Feature Matching
+Phase 04 - Homography Estimation
 
 Everything that another module might want to change lives here: paths,
-image pre-processing settings and the SIFT parameters. Every path is built
-from the location of this file, so the project runs from any folder and on
-any machine.
+image pre-processing settings, the SIFT parameters and the matching /
+homography limits. Every path is built from the location of this file, so
+the project runs from any folder and on any machine.
 """
 
 from __future__ import annotations
@@ -19,7 +21,7 @@ from typing import Dict, Tuple
 # Project identity
 # --------------------------------------------------------------------------
 PROJECT_NAME = "Image Stitching / Panorama Reconstruction"
-PROJECT_PHASE = "Phase 01 + Phase 02"
+PROJECT_PHASE = "Phase 01 - 04"
 AUTHOR = "Abdallah Ahmed"
 ACADEMIC_NUMBER = "20240326"
 
@@ -39,6 +41,13 @@ KEYPOINT_DIR: Path = OUTPUT_DIR / "keypoints"
 FEATURE_DIR: Path = OUTPUT_DIR / "features"
 FIGURE_DIR: Path = OUTPUT_DIR / "figures"
 SUMMARY_CSV: Path = OUTPUT_DIR / "keypoint_summary.csv"
+
+# Phase 03 / 04 outputs
+MATCH_DIR: Path = OUTPUT_DIR / "matches"
+WARP_DIR: Path = OUTPUT_DIR / "alignment"
+MATCHING_CSV: Path = OUTPUT_DIR / "matching_stats.csv"
+PAIR_CSV: Path = OUTPUT_DIR / "pair_summary.csv"
+PAIR_TABLE_CSV: Path = OUTPUT_DIR / "pair_table.csv"
 
 # Directories that must exist before the pipeline runs.
 REQUIRED_DIRS: Tuple[Path, ...] = (
