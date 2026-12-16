@@ -1,0 +1,9 @@
+# Phase 01 + Phase 02 - image stitching (panorama) project
+# SIFT is part of the main opencv package since OpenCV 4.4, so the
+# "contrib" build is not needed.
+
+numpy>=1.24
+opencv-python>=4.8
+matplotlib>=3.7
+pandas>=2.0          # summary tables inside the demo notebook
+jupyterlab>=4.0      # only to open/run phase01_02_demo.ipynb
