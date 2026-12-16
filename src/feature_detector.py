@@ -93,7 +93,12 @@ class SIFTDetector:
 
         # OpenCV returns keypoints in detection order; sorting by response makes
         # the output stable and makes the nfeatures cap predictable.
-        keypoints = tuple(sorted(keypoints, key=lambda kp: kp.response, reverse=True))
+        # Sort ONE list of indices and apply it to both outputs, so that
+        # descriptors[i] always describes keypoints[i].
+        order = sorted(range(len(keypoints)), key=lambda i: keypoints[i].response, reverse=True)
+        keypoints = tuple(keypoints[i] for i in order)
+        if descriptors is not None:
+            descriptors = descriptors[order]
 
         return FeatureSet(
             name=name,
