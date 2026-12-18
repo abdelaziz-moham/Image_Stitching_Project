@@ -1,1 +1,0 @@
-# Image_Stitching_Project
